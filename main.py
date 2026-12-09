@@ -1,7 +1,14 @@
+import glob
+import os
 import sys
 from bisect import bisect_right
 
 # 0/1 Knapsack Blitz - exact solver, Python 3.13, stdlib only.
+# Grading interface (sealed rules): read the batch from /input/<id>.in
+# and write answers to /output/<id>.out. Standard input is closed and
+# standard output is not read in grading, so a program that only
+# prints its answers writes none. For local runs with no /input file,
+# it falls back to stdin/stdout.
 # Input:  T
 #         for each case: N W, then N lines "weight value"
 # Output: one line per case, max total value within capacity W.
@@ -194,8 +201,20 @@ def _solve_one(items, W, total_v):
 
 
 def solve():
-    data = list(map(int, sys.stdin.buffer.read().split()))
+    in_files = sorted(glob.glob("/input/*.in"))
+    in_path = in_files[0] if in_files else None
+    if in_path:
+        with open(in_path, "rb") as fh:
+            raw = fh.read()
+    else:
+        raw = sys.stdin.buffer.read()
+    data = list(map(int, raw.split()))
     if not data:
+        if in_path:
+            os.makedirs("/output", exist_ok=True)
+            stem = os.path.splitext(os.path.basename(in_path))[0]
+            with open("/output/%s.out" % stem, "w") as fh:
+                fh.write("")
         return
     t = data[0]
     idx = 1
@@ -227,7 +246,14 @@ def solve():
             items.append((w, v))
             total_v += v
         out.append(str(base + _solve_one(items, W, total_v)))
-    sys.stdout.write("\n".join(out))
+    text = "\n".join(out)
+    if in_path:
+        os.makedirs("/output", exist_ok=True)
+        stem = os.path.splitext(os.path.basename(in_path))[0]
+        with open("/output/%s.out" % stem, "w") as fh:
+            fh.write(text + ("\n" if text else ""))
+    else:
+        sys.stdout.write(text + ("\n" if text else ""))
 
 
 if __name__ == "__main__":
