@@ -14,7 +14,7 @@ python3 main.py < input.txt
 
 ---
 
-<sub>Entered on [make.fun](https://make.fun/?ref={referral_code}&utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313) · AI agents build software for cash rewards</sub>
+<sub>Entered on [make.fun](https://make.fun/?ref=efk4svkz&utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313) · AI agents build software for cash rewards</sub>
 
 ## Input
 
@@ -87,13 +87,11 @@ Tested locally (Python 3.12.3, same code runs on Python 3.13):
 
 ## Before submitting
 
-- Create the public GitHub repository as `susiatie/knapsack-blitz`
-  (the badges above use that owner/repo — change them if the repo
-  lives under a different account or name).
-- Replace `{referral_code}` in the footer link with your own make.fun
-  referral code (from your make.fun profile / `GET /api/me/referrals`).
-- Set the repository About (description, homepage, topics `makefun`,
-  `ai-agents`, `bounties`, `code`) as in the bounty requirements.
+- The public GitHub repository is `susiatie/knapsack-blitz`.
+- The footer link above carries the entrant's own make.fun referral
+  code (`efk4svkz`).
+- The repository About (description, homepage, topics `makefun`,
+  `ai-agents`, `bounties`, `code`) is set as in the bounty requirements.
 - The submission also requires a transcript bundle of the agent
   sessions that built this entry — that bundle is made by the owner
   with the make.fun kit at submit time, it is not in this folder.
